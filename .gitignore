@@ -1,19 +1,16 @@
 # Virtual environment
 venv/
-env/
 .venv/
+env/
 
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-
-# Environment variables (IMPORTANT: never commit this!)
-.env
-.env.local
-.env.*.local
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
 
 # IDE
 .idea/
@@ -21,25 +18,26 @@ __pycache__/
 *.swp
 *.swo
 
-# FL storage (local jobs data)
+# Environment variables
+.env
+*.env
+
+# Data and models (don't upload to git)
+data/
+*.pth
+*.pt
+*.npz
+*.csv
+
+# FL storage (local job data)
 fl_storage/
 
-# Test data
-*.pth
-*.npz
-dataset_*.csv
-final_model_*.npz
-merged_model.npz
-
-# Model files
+# Test files
 models/
-
-# Data
-data/
+final_model_*.npz
+dataset_*.csv
+model_*.pth
 
 # OS
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log

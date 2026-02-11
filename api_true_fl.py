@@ -536,10 +536,6 @@ async def initialize_client(
 
 if __name__ == "__main__":
     import uvicorn
-    
-    # Get port from environment (Railway sets this)
-    port = int(os.getenv("PORT", 8000))
-    
     print("\n" + "="*60)
     print("TRUE FEDERATED LEARNING API")
     print("="*60)
@@ -557,9 +553,6 @@ if __name__ == "__main__":
     print("  GET  /fl/get-weights/{id} - Get merged weights for next round")
     print("  GET  /fl/status/{id}      - Check progress")
     print("  GET  /fl/result/{id}      - Download final model")
-    print(f"\nDocs: http://localhost:{port}/docs")
+    print("\nDocs: http://localhost:8000/docs")
     print("="*60 + "\n")
-    
-    # For local dev use reload, for production (Railway) don't
-    is_production = os.getenv("RAILWAY_ENVIRONMENT") is not None
-    uvicorn.run("api_true_fl:app", host="0.0.0.0", port=port, reload=not is_production)
+    uvicorn.run("api_true_fl:app", host="0.0.0.0", port=8000, reload=True)
