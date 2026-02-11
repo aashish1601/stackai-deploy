@@ -11,7 +11,8 @@ class Net(nn.Module):
         self.dropout = nn.Dropout(0.2)
 
     def forward(self, x):
-        x = x.view(-1, 28*28)  # Flatten the input
+        # Flatten input - works for any input_size, not just 28*28
+        x = x.view(x.size(0), -1)
         x = F.relu(self.fc1(x))
         x = self.dropout(x)
         x = F.relu(self.fc2(x))

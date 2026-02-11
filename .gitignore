@@ -1,26 +1,45 @@
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
+# Virtual environment
 venv/
+env/
 .venv/
-pip-log.txt
-pip-delete-this-directory.txt
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.log
-.git
-.mypy_cache
-.pytest_cache
-.hypothesis
-.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environment variables (IMPORTANT: never commit this!)
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# FL storage (local jobs data)
+fl_storage/
+
+# Test data
 *.pth
-data/
+*.npz
+dataset_*.csv
+final_model_*.npz
+merged_model.npz
+
+# Model files
 models/
+
+# Data
+data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -13,6 +13,9 @@ import sys
 sys.path.append('..')
 from model import Net
 
+# Import the wrapper system
+from framework_adapters import PyTorchAdapter
+
 # ============================================
 # MODEL CONFIGURATION
 # ============================================
@@ -22,6 +25,12 @@ MODEL_KWARGS = {
     'hidden_size': 128,
     'num_classes': 10
 }
+
+# ============================================
+# WRAPPER CONFIGURATION (NEW!)
+# ============================================
+WRAPPER_CLASS = PyTorchAdapter
+WRAPPER_KWARGS = {'device': 'cpu'}  # or 'cuda' if GPU available
 
 # ============================================
 # TRAINING CONFIGURATION

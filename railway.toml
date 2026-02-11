@@ -1,8 +1,9 @@
 [build]
-builder = "DOCKERFILE"
-dockerfilePath = "Dockerfile"
+builder = "nixpacks"
 
 [deploy]
-startCommand = "python server_generic.py --config ${FL_CONFIG:-configs/mnist_config.py} --server-address 0.0.0.0:${PORT:-8080} --num-rounds ${NUM_ROUNDS:-5} --alpha ${ALPHA:-0.5} --min-clients ${MIN_CLIENTS:-2}"
-restartPolicyType = "ON_FAILURE"
-restartPolicyMaxRetries = 10
+startCommand = "uvicorn api_true_fl:app --host 0.0.0.0 --port ${PORT:-8000}"
+healthcheckPath = "/health"
+healthcheckTimeout = 100
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
